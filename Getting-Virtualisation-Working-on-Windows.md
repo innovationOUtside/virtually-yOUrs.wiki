@@ -70,7 +70,7 @@ For advice on reaching the BIOS on your computer, do a web search for:
 
 This may also help: https://www.lifewire.com/how-to-enter-bios-2624481
 
-Different manufacturers may present slighlty different screens.
+Different manufacturers may present slightly different screens.
 
 Reports include:
 
