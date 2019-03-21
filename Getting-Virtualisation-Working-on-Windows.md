@@ -38,7 +38,7 @@ If you're still without a working VM, it's time to start looking at your compute
 
 We're using Docker Toolbox for the first time... Any issues we find we'll add here...
 
-## FIRST THING TO TRY
+## IN CASE OF PROBLEMS, FIRST THING TO TRY
 
 - VirtualBox doesn't like Windows' Hyper-V virtualisation very much when you try to run a Virtualbox virtual machine, or Docker in Virtualbox using Docker Toolbox; to run properly, Hyper-V needs to be disabled. According to [this Microsoft support issue](https://support.microsoft.com/en-gb/help/3204980/virtualization-applications-do-not-work-together-with-hyper-v--device):
 
