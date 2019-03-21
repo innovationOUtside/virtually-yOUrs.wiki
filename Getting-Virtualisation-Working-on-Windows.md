@@ -104,7 +104,7 @@ This example https://www.bleepingcomputer.com/tutorials/how-to-enable-cpu-virtua
 
 For advice on reaching the BIOS on your computer, do a web search for:
 
- access bios YOUR_MAKE_OF_COMPUTER
+ `access bios YOUR_MAKE_OF_COMPUTER`
 
 This may also help: https://www.lifewire.com/how-to-enter-bios-2624481
 
