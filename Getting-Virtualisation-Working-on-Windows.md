@@ -1,8 +1,41 @@
 Virtualbox can be used on Windows computers to run virtual machines either directly, via a provisioner such as `vagrant`, or in the form of Docker containers using the Docker Toolbox. *Windows 10 Professional can run Docker containers natively, but other editions of Windows require you to use Docker Toolbox.*
 
+When you try to run the VM using VirtualBox for the first time, you may find that you get a timeout error trying to launch the VM:
+
+Timed out while waiting for the machine to boot. This means that
+Vagrant was unable to communicate with the guest machine within
+the configured ("config.vm.boot_timeout" value) time period.
+
+You might also come across a VirtualBox error message along the lines of: "VT-x is not available. (VERR_VMX_NO_VMX)"
+
+
+Zeroth things first...
+
+
+The VM takes up space... and CPU memory. We allocate 1GB of memory by default to the VM, so if you have a 2GB processor, it may struggle...
+
+
+
+The VM box comes in around 4GB, and a cached copy is made of it by vagrant; the actual instance of the VM that Virtualbox takes about double that. If you have less then 20GB of spare disk space when you start trying to install the VM, you may run out. Ideally, you want to have at least 20GB free after you have installed the VM (computers without much free disk space can get very unhappy...).
+
+
+
+Virtualbox and vagrant have particular default preferences about what goes where. On Windows, we have tested the VM against a default installation on the C: drive. If you have tried to install the VM somewhere other than the suggested default, that may cause issues, particularly if you have tried to install things on another drive. (You may have tried to do this because of a lack of spare memory on C:, for example.) For instructions on how to work on another drive, see here: https://learn2.open.ac.uk/mod/forumng/discuss.php?d=2685893#p19285763 but otherwise you're on your own debugging any issues that arise from this sort of installation...
+
+
+
+If you have a computer that is low on resources, you could try upping the timeout period and see if that helps (it will mean you have to possibly sit through a long, fruitless, restart attempt though...) . Add the following line to the Vagrantfile just after the line Vagrant.configure("2") do |config| , bearing in mind that the default timeout period is 300 seconds, and then try a vagrant reload.
+
+config.vm.boot_timeout=400
+
+
+
+If you're still without a working VM, it's time to start looking at your computer settings...
+
+
 ## FIRST THING TO TRY
 
-- VirtualBox doesn't like Windows' Hyper-V virtualisation very much when you try to run a Virtualbox virtual machine, or Docker in Virtualbox using Docker Toolbox; to run properly, Hyper-V needs to be disabled. According to this Microsoft support issue:
+- VirtualBox doesn't like Windows' Hyper-V virtualisation very much when you try to run a Virtualbox virtual machine, or Docker in Virtualbox using Docker Toolbox; to run properly, Hyper-V needs to be disabled. According to [this Microsoft support issue](https://support.microsoft.com/en-gb/help/3204980/virtualization-applications-do-not-work-together-with-hyper-v--device):
 
 1. In Control Panel, select __Programs and Features__.
 2. Select __Turn Windows features on or off__.
